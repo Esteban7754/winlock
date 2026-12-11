@@ -277,6 +277,15 @@
           }
 
           ctx.globalAlpha = p.alpha;
+          if (this.preset === 'mist' || this.preset === 'bokeh') {
+            const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+            grad.addColorStop(0, this.color);
+            grad.addColorStop(this.preset === 'bokeh' ? 0.55 : 0.35, this.color);
+            grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+            ctx.fillStyle = grad;
+          } else {
+            ctx.fillStyle = this.color;
+          }
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fill();
@@ -576,8 +585,11 @@
     }
 
     applyTranslations();
+    const params = new URLSearchParams(window.location.search);
+    const paramTheme = params.get('theme');
+    if (params.get('visual') === '1') state.config.visualOnly = true;
     els.body.dataset.visualOnly = String(Boolean(state.config.visualOnly));
-    const selected = state.themes.find((th) => th.id === state.config.activeTheme) || state.themes[0];
+    const selected = state.themes.find((th) => th.id === (paramTheme || state.config.activeTheme)) || state.themes[0];
     applyTheme(selected, false);
     renderSystemStatus();
     updateClock();
