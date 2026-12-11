@@ -30,6 +30,18 @@ Set-ItemProperty -Path $DesktopKey -Name "ScreenSaveActive" -Value "1"
 Set-ItemProperty -Path $DesktopKey -Name "ScreenSaveTimeOut" -Value ([string]$IdleSeconds)
 Set-ItemProperty -Path $DesktopKey -Name "ScreenSaverIsSecure" -Value ($(if ($RequireWindowsLockOnResume) { "1" } else { "0" }))
 
+# Notify Windows live session so the screensaver activates immediately without relogin
+Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+public static class WinLockSpi {
+    [DllImport("user32.dll", SetLastError = true)]
+    public static extern bool SystemParametersInfo(uint uiAction, uint uiParam, IntPtr pvParam, uint fWinIni);
+}
+"@ -ErrorAction SilentlyContinue
+[WinLockSpi]::SystemParametersInfo(0x0011, 1, [IntPtr]::Zero, 0x03) | Out-Null
+[WinLockSpi]::SystemParametersInfo(0x000F, [uint32]$IdleSeconds, [IntPtr]::Zero, 0x03) | Out-Null
+
 Write-Host "Salvapantallas de Windows configurado:" -ForegroundColor Green
 Write-Host "  - Binario: $ScrPath"
 Write-Host "  - Tiempo de inactividad: $IdleSeconds s"
