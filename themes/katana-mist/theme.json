@@ -1,0 +1,33 @@
+{
+  "id": "katana-mist",
+  "name": "Katana Mist",
+  "description": "Misty twilight pine forest with an upright katana and refined atmospheric HUD.",
+  "author": "winlock",
+  "layout": "editorial-right",
+  "background": {
+    "type": "image",
+    "file": "bg.jpg",
+    "objectPosition": "center center",
+    "overlay": "linear-gradient(180deg, rgba(7, 11, 16, 0.55) 0%, rgba(7, 11, 16, 0.22) 48%, rgba(6, 9, 14, 0.78) 100%)"
+  },
+  "particles": {
+    "preset": "mist",
+    "color": "rgba(190, 215, 240, 0.22)",
+    "count": 26
+  },
+  "palette": {
+    "accent": "#9ec2e6",
+    "accentGlow": "rgba(158, 194, 230, 0.28)",
+    "textPrimary": "#edf3f9",
+    "textMuted": "rgba(220, 233, 247, 0.66)",
+    "surface": "rgba(10, 15, 22, 0.58)",
+    "border": "rgba(196, 219, 242, 0.16)"
+  },
+  "typography": {
+    "clockFont": "'Georgia', 'Cambria', serif",
+    "clockWeight": 400,
+    "clockSize": "clamp(5rem, 10.5vw, 9rem)",
+    "clockTracking": "0.04em",
+    "uiFont": "'Segoe UI Variable Text', 'Segoe UI', sans-serif"
+  }
+}

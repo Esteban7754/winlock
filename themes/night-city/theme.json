@@ -1,0 +1,33 @@
+{
+  "id": "night-city",
+  "name": "Night City",
+  "description": "Cozy twilight skyline with glowing amber-cyan bokeh and minimal centered clock.",
+  "author": "winlock",
+  "layout": "centered-minimal",
+  "background": {
+    "type": "image",
+    "file": "bg.jpg",
+    "objectPosition": "center bottom",
+    "overlay": "linear-gradient(180deg, rgba(10, 12, 26, 0.64) 0%, rgba(12, 15, 32, 0.24) 55%, rgba(8, 10, 22, 0.78) 100%)"
+  },
+  "particles": {
+    "preset": "bokeh",
+    "color": "rgba(255, 200, 140, 0.45)",
+    "count": 32
+  },
+  "palette": {
+    "accent": "#f3b37a",
+    "accentGlow": "rgba(243, 179, 122, 0.30)",
+    "textPrimary": "#f7f5fb",
+    "textMuted": "rgba(232, 230, 245, 0.68)",
+    "surface": "rgba(14, 16, 30, 0.56)",
+    "border": "rgba(255, 255, 255, 0.16)"
+  },
+  "typography": {
+    "clockFont": "'Segoe UI Variable Display', 'Segoe UI Light', 'Segoe UI', sans-serif",
+    "clockWeight": 200,
+    "clockSize": "clamp(5.5rem, 11.5vw, 9.8rem)",
+    "clockTracking": "0.02em",
+    "uiFont": "'Segoe UI Variable Text', 'Segoe UI', sans-serif"
+  }
+}

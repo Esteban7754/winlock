@@ -1,0 +1,14 @@
+{
+  "activeTheme": "overgrown-window",
+  "visualOnly": false,
+  "clock24h": true,
+  "showSeconds": false,
+  "showSystemStatus": true,
+  "showMedia": true,
+  "enableParticles": true,
+  "enableParallax": true,
+  "username": "",
+  "hotkey": "Ctrl+Alt+L",
+  "multiMonitorDim": true,
+  "language": "es"
+}

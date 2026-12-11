@@ -1,0 +1,16 @@
+# Build outputs & downloaded SDK binaries
+dist/
+lib/*.dll
+lib/*.nupkg
+lib/webview2_pkg/
+
+# WebView2 runtime user data cache
+*.WebView2/
+webview2-cache/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.user
+*.suo
+.vscode/
